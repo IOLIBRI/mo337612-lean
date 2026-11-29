@@ -23,7 +23,7 @@ theorem main (l : ℝ) (hl : 0 ≤ l) :
 The file has two parts, joined by `main` in 15 lines.
 
 - **Attainment** (lines 52–108). `circ r` is the circle of radius $r$ parametrized by arclength. For $r\ge 1$ its tangents at $t<s<t+\pi$ meet at angle $(s-t)/r\le s-t$, so the circle is admissible. Radius 1 gives endpoint distance $2\sin(l/2)$ for $l\le 2\pi$; radius $l/(2\pi)$ closes up at $t=l$ and gives $0$ for $l>2\pi$.
-- **Lower bound** (`lower_bound`, lines 110–148). This is Chern's projection argument for Schur's comparison theorem. With $m=l/2$ and $u=\gamma'(m)$, the angle condition gives $\langle u,\gamma'(s)\rangle\ge\cos(s-m)$ on $[0,l]$ for $l<2\pi$, and integrating gives
+- **Lower bound** (`lower_bound`, lines 110–148). This is Chern's projection argument for Schur's comparison theorem, the argument Kusner and Sullivan use for this bound in Lemma 5.1 of their 1998 paper. With $m=l/2$ and $u=\gamma'(m)$, the angle condition gives $\langle u,\gamma'(s)\rangle\ge\cos(s-m)$ on $[0,l]$ for $l<2\pi$, and integrating gives
 
   $$\lVert\gamma(l)-\gamma(0)\rVert\ \ge\ \langle u,\gamma(l)-\gamma(0)\rangle\ =\ \int_0^l\langle u,\gamma'(s)\rangle\,ds\ \ge\ \int_0^l\cos(s-m)\,ds\ =\ 2\sin(l/2).$$
 
@@ -52,7 +52,8 @@ The theorem is a known result; the file adds a machine-checked proof of it. Ever
 
 ## Sources
 
-- MathOverflow question 337612. The asker's own answer, [answer 338192](https://mathoverflow.net/a/338192), proves the bound for $l\le 2\pi$ from Lemmas 6.1 and 6.2 of S. Eriksson-Bique, D. Kirkpatrick and V. Polishchuk, "Discrete Dubins paths", [arXiv:1211.2365](https://arxiv.org/abs/1211.2365).
+- MathOverflow question 337612. The asker's own answer, [answer 338192](https://mathoverflow.net/a/338192), argues for the bound when $l\le 2\pi$ from Lemmas 6.1 and 6.2 of S. Eriksson-Bique, D. Kirkpatrick and V. Polishchuk, "Discrete Dubins paths", [arXiv:1211.2365](https://arxiv.org/abs/1211.2365). Its chain of inequalities uses $2\sin(l/2)$ where $2\sin(l/4)$ is needed for each half; with that change it gives the answer's conclusion, which is correct.
+- R. B. Kusner and J. M. Sullivan, "On distortion and thickness of knots", in *Topology and Geometry in Polymer Science*, IMA Vol. Math. Appl. 103, Springer, 1998, 67–76, [doi:10.1007/978-1-4612-1712-1_7](https://doi.org/10.1007/978-1-4612-1712-1_7), [arXiv:dg-ga/9702001](https://arxiv.org/abs/dg-ga/9702001). Lemma 5.1 states the bound for curves of curvature at most 1 and proves it by projecting onto the tangent at the arclength midpoint.
 - L. E. Dubins, "On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents", *Amer. J. Math.* 79(3), 497–516, 1957, [doi:10.2307/2372560](https://doi.org/10.2307/2372560).
 - A. Schur, "Über die Schwarzsche Extremaleigenschaft des Kreises unter den Kurven konstanter Krümmung", *Math. Ann.* 83, 143–148, 1921, [doi:10.1007/BF01464234](https://doi.org/10.1007/BF01464234).
 - S.-S. Chern, "Curves and surfaces in Euclidean space", in *Studies in Global Geometry and Analysis*, MAA Studies in Mathematics 4, 1967, 16–56.
