@@ -1,0 +1,30 @@
+interpretation of Batteries.Util.LibraryNote.libraryNoteExt took 560ms
+import took 36.7s
+typeclass inference of ContinuousSMul took 119ms
+tactic execution of Lean.Parser.Tactic.refine took 9.81s
+cumulative profiling times:
+	attribute application 0.14ms
+	congr simp thm 4.57ms
+	declTypeLinter 23.4ms
+	elaboration 70.3ms
+	fix level params 0.819ms
+	import 36.7s
+	initialization 38.3ms
+	instantiate metavars 1.25ms
+	interpretation 1.82s
+	let-to-have transformation 0.271ms
+	linting 16.9ms
+	module linting 0.0369ms
+	norm_num 122ms
+	parsing 21.1ms
+	process pre-definitions 14.8ms
+	ring 50.5ms
+	share common exprs 17ms
+	simp 123ms
+	tactic execution 9.95s
+	tacticAnalysis 5.96ms
+	type checking 85.5ms
+	typeclass inference 1.13s
+real 55.83
+user 13.28
+sys 11.93

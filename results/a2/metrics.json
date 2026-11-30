@@ -1,0 +1,170 @@
+{
+  "files": {
+    "Mo337612.lean": {
+      "lines": 169,
+      "chars": 8508,
+      "gzip_bytes": 3478,
+      "code_only": {
+        "lines": 112,
+        "chars": 6050,
+        "gzip_bytes": 2332
+      },
+      "declarations": 10
+    },
+    "Schur.lean": {
+      "lines": 268,
+      "chars": 13765,
+      "gzip_bytes": 4916,
+      "code_only": {
+        "lines": 205,
+        "chars": 10854,
+        "gzip_bytes": 3630
+      },
+      "declarations": 11
+    },
+    "SchurCurvature.lean": {
+      "lines": 194,
+      "chars": 10285,
+      "gzip_bytes": 3431,
+      "code_only": {
+        "lines": 154,
+        "chars": 8321,
+        "gzip_bytes": 2711
+      },
+      "declarations": 5
+    },
+    "SchurMO.lean": {
+      "lines": 116,
+      "chars": 5724,
+      "gzip_bytes": 2177,
+      "code_only": {
+        "lines": 87,
+        "chars": 4756,
+        "gzip_bytes": 1744
+      },
+      "declarations": 9
+    },
+    "SchurSharp.lean": {
+      "lines": 75,
+      "chars": 3690,
+      "gzip_bytes": 1556,
+      "code_only": {
+        "lines": 53,
+        "chars": 2748,
+        "gzip_bytes": 1115
+      },
+      "declarations": 4
+    }
+  },
+  "de_bruijn": {
+    "MO bound: Admissible + lower_bound vs Kusner-Sullivan Lemma 5.1": {
+      "formal": {
+        "lines": 45,
+        "chars": 2673,
+        "gzip_bytes": 1218
+      },
+      "formal_code_only": {
+        "lines": 44,
+        "chars": 2573,
+        "gzip_bytes": 1143
+      },
+      "informal": {
+        "lines": 15,
+        "chars": 583,
+        "gzip_bytes": 372
+      },
+      "de_bruijn_gzip": 3.27,
+      "de_bruijn_gzip_code_only": 3.07
+    },
+    "Schur: Schur.lean + SchurCurvature.lean vs Sullivan Theorem 5.1": {
+      "formal": {
+        "lines": 426,
+        "chars": 22490,
+        "gzip_bytes": 6943
+      },
+      "formal_code_only": {
+        "lines": 357,
+        "chars": 19141,
+        "gzip_bytes": 5630
+      },
+      "informal": {
+        "lines": 42,
+        "chars": 1761,
+        "gzip_bytes": 974
+      },
+      "de_bruijn_gzip": 7.13,
+      "de_bruijn_gzip_code_only": 5.78
+    },
+    "parallel tangent: ConvexArc.exists_parallel vs one sentence of Sullivan": {
+      "formal": {
+        "lines": 133,
+        "chars": 6788,
+        "gzip_bytes": 2468
+      },
+      "formal_code_only": {
+        "lines": 127,
+        "chars": 6381,
+        "gzip_bytes": 2242
+      },
+      "informal": {
+        "lines": 2,
+        "chars": 160,
+        "gzip_bytes": 157
+      },
+      "de_bruijn_gzip": 15.72,
+      "de_bruijn_gzip_code_only": 14.28
+    }
+  },
+  "profile_ms_excluding_import": {
+    "Mo337612": {
+      "total": 28077,
+      "top5": {
+        "interpretation": 11000,
+        "typeclass inference": 10500,
+        "tactic execution": 2220,
+        "simp": 1340,
+        "type checking": 728
+      }
+    },
+    "Schur": {
+      "total": 15809,
+      "top5": {
+        "interpretation": 9160,
+        "tactic execution": 2660,
+        "typeclass inference": 1710,
+        "elaboration": 411,
+        "simp": 385
+      }
+    },
+    "SchurCurvature": {
+      "total": 13407,
+      "top5": {
+        "interpretation": 9630,
+        "typeclass inference": 1850,
+        "tactic execution": 908,
+        "ring": 193,
+        "elaboration": 186
+      }
+    },
+    "SchurMO": {
+      "total": 6997,
+      "top5": {
+        "interpretation": 2960,
+        "typeclass inference": 1490,
+        "tactic execution": 993,
+        "norm_num": 462,
+        "type checking": 278
+      }
+    },
+    "SchurSharp": {
+      "total": 13496,
+      "top5": {
+        "tactic execution": 9950,
+        "interpretation": 1820,
+        "typeclass inference": 1130,
+        "simp": 123,
+        "norm_num": 122
+      }
+    }
+  }
+}

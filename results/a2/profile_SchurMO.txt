@@ -1,0 +1,30 @@
+interpretation of Batteries.Util.LibraryNote.libraryNoteExt took 373ms
+import took 10.6s
+typeclass inference of ContinuousSMul took 177ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Convert___elabRules_Mathlib_Tactic_convert_1._boxed took 107ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_nlinarith_1._boxed took 495ms
+tactic execution of Lean.Parser.Tactic.rewriteSeq took 384ms
+cumulative profiling times:
+	attribute application 0.321ms
+	blocked (unaccounted) 4.72ms
+	congr simp thm 12.9ms
+	declTypeLinter 13.3ms
+	elaboration 109ms
+	fix level params 1.65ms
+	import 10.6s
+	initialization 58.7ms
+	instantiate metavars 5.32ms
+	interpretation 2.96s
+	let-to-have transformation 0.275ms
+	linting 66.8ms
+	module linting 0.0331ms
+	norm_num 462ms
+	parsing 25.3ms
+	process pre-definitions 76.1ms
+	ring 253ms
+	share common exprs 65.3ms
+	simp 118ms
+	tactic execution 993ms
+	tacticAnalysis 7.98ms
+	type checking 278ms
+	typeclass inference 1.49s

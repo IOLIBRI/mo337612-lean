@@ -1,0 +1,11 @@
+results/compile_variants/InnerSLTest.lean:136:6: error: Type mismatch: After simplification, term
+  HasFDerivAt.comp_hasDerivAt s (ContinuousLinearMap.hasFDerivAt ((innerSL ℝ) u))
+    (DifferentiableAt.hasDerivAt (hdiff s))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun w => ⟪u, w⟫) ∘ γ) ⟪u, deriv γ s⟫ s
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun x => ⟪u, γ x⟫)
+    ⟪u, deriv γ s⟫ s

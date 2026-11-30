@@ -1,0 +1,75 @@
+interpretation of Batteries.Util.LibraryNote.libraryNoteExt took 700ms
+interpretation of _private.Mathlib.Tactic.Positivity.Core.0.Mathlib.Meta.Positivity.initFn._lam_4._@.Mathlib.Tactic.Positivity.Core.3395534674._hygCtx._hyg.2._boxed took 119ms
+import took 83.4s
+interpretation of MeasureTheory.term∫_,_∂_ took 150ms
+elaboration took 142ms
+typeclass inference of HAdd took 104ms
+typeclass inference of Module took 292ms
+typeclass inference of Module took 198ms
+typeclass inference of Module took 133ms
+typeclass inference of Module took 201ms
+typeclass inference of Module took 207ms
+typeclass inference of One took 122ms
+typeclass inference of Module took 130ms
+typeclass inference of Module took 139ms
+typeclass inference of Module took 192ms
+typeclass inference of Module took 113ms
+typeclass inference of Module took 109ms
+typeclass inference of Module took 185ms
+typeclass inference of Module took 147ms
+simp took 1.07s
+type checking took 111ms
+typeclass inference of Module took 107ms
+typeclass inference of ContinuousSMul took 3.08s
+typeclass inference of ContinuousSMul took 103ms
+typeclass inference of Module took 231ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Convert___elabRules_Mathlib_Tactic_convert_1._boxed took 597ms
+type checking took 111ms
+typeclass inference of Module took 111ms
+interpretation of Mathlib.Meta.FunProp.funPropTac._boxed took 710ms
+type checking took 125ms
+interpretation of Mathlib.Meta.NormNum.evalEq._lam_1._boxed took 130ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_linarith_1._boxed took 610ms
+typeclass inference of Zero took 101ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_nlinarith_1._boxed took 1.05s
+ring took 128ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_linarith_1._boxed took 312ms
+interpretation of Mathlib.Tactic.FieldSimp._aux_Mathlib_Tactic_FieldSimp___elabRules_Mathlib_Tactic_FieldSimp_fieldSimp_1._boxed took 375ms
+simp took 138ms
+interpretation of Mathlib.Meta.Positivity.evalDiv._lam_0._boxed took 243ms
+tactic execution of Lean.Parser.Tactic.refine took 102ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_linarith_1._boxed took 106ms
+tactic execution of Lean.Parser.Tactic.rewriteSeq took 525ms
+tactic execution of Lean.Parser.Tactic.simpa took 103ms
+typeclass inference of ContinuousSub took 157ms
+interpretation of Lean.Elab.Tactic._aux_Mathlib_Tactic_Widget_Calc___elabRules_Lean_calcTactic_1._boxed took 140ms
+type checking took 168ms
+interpretation of Mathlib.Meta.elabFinsetBuilderIxx._boxed took 169ms
+cumulative profiling times:
+	attribute application 8.74ms
+	blocked (unaccounted) 299ms
+	compilation (IR) 1.76ms
+	compilation (LCNF base) 84.1ms
+	compilation (LCNF impure) 13.8ms
+	compilation (LCNF mono) 40.2ms
+	congr simp thm 10ms
+	declTypeLinter 124ms
+	elaboration 411ms
+	fix level params 3.72ms
+	import 83.4s
+	initialization 57.9ms
+	instantiate metavars 15.7ms
+	interpretation 11s
+	let-to-have transformation 2.34ms
+	linting 191ms
+	module linting 0.313ms
+	norm_num 451ms
+	parsing 172ms
+	process pre-definitions 188ms
+	ring 371ms
+	share common exprs 93.8ms
+	simp 1.34s
+	tactic execution 2.22s
+	tacticAnalysis 49ms
+	type checking 728ms
+	typeclass inference 10.5s

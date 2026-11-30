@@ -1,0 +1,9 @@
+OMA.S_mo_337612.lower_bound: local declarations reached 2 (with auxiliary 2); external constants 406: Mathlib 349, Init 57, Lean 0, Std 0, Batteries 0, other 0
+OMA.S_mo_337612.main: local declarations reached 10 (with auxiliary 12); external constants 712: Mathlib 609, Init 101, Lean 0, Std 0, Batteries 2, other 0
+OMA.Schur.chern_core: local declarations reached 2 (with auxiliary 2); external constants 159: Mathlib 134, Init 25, Lean 0, Std 0, Batteries 0, other 0
+OMA.Schur.ConvexArc.exists_parallel: local declarations reached 13 (with auxiliary 13); external constants 528: Mathlib 457, Init 71, Lean 0, Std 0, Batteries 0, other 0
+OMA.Schur.schur: local declarations reached 17 (with auxiliary 17); external constants 585: Mathlib 510, Init 75, Lean 0, Std 0, Batteries 0, other 0
+OMA.Schur.angle_le_length: local declarations reached 3 (with auxiliary 3); external constants 498: Mathlib 439, Init 59, Lean 0, Std 0, Batteries 0, other 0
+OMA.Schur.schur_of_curvature: local declarations reached 22 (with auxiliary 22); external constants 731: Mathlib 648, Init 83, Lean 0, Std 0, Batteries 0, other 0
+OMA.Schur.lower_bound_of_schur: local declarations reached 27 (with auxiliary 27); external constants 733: Mathlib 641, Init 92, Lean 0, Std 0, Batteries 0, other 0
+OMA.Schur.admissible_of_norm_deriv_deriv_le_one: local declarations reached 5 (with auxiliary 5); external constants 558: Mathlib 494, Init 64, Lean 0, Std 0, Batteries 0, other 0

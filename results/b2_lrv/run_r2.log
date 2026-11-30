@@ -1,0 +1,27 @@
+{
+  "routes": 9,
+  "vertices": 1127,
+  "route_length_m": 31335.4,
+  "vertex_spacing_median_m": 23.96,
+  "windows": 11704,
+  "windows_with_finite_certificate": 11691,
+  "R_LRV_m": 3.1,
+  "windows_requiring_turn_below_R_LRV": 0,
+  "windows_testable_at_R_LRV": 25,
+  "testable_note": "a window can be flagged at R only if R is at least its floor max(c_max/2, smallest R with L_up(R) <= pi R)",
+  "smallest_certified_radius_m": 5.966,
+  "certified_radius_quantiles_m": {
+    "0.01": 34.01,
+    "0.1": 135.35,
+    "0.5": 448.83
+  },
+  "assumption": "the LRV passed the route vertices in order, and its path between consecutive vertices is no longer than pi R",
+  "tightest_window": {
+    "route": 2,
+    "i": 142,
+    "j": 144,
+    "L_poly_m": 13.44,
+    "chord_m": 10.77,
+    "R_cert_m": 5.966
+  }
+}

@@ -1,0 +1,34 @@
+interpretation of Batteries.Util.LibraryNote.libraryNoteExt took 378ms
+import took 13.2s
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_linarith_1._boxed took 137ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Convert___elabRules_Mathlib_Tactic_convert_1._boxed took 313ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_linarith_1._boxed took 142ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_nlinarith_1._boxed took 543ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_nlinarith_1._boxed took 814ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_nlinarith_1._boxed took 3.29s
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_nlinarith_1._boxed took 2.27s
+interpretation of Mathlib.Meta.FunProp.funPropTac._boxed took 114ms
+cumulative profiling times:
+	attribute application 0.198ms
+	congr simp thm 6.28ms
+	declTypeLinter 17.9ms
+	dsimp 6.52ms
+	elaboration 186ms
+	fix level params 3.76ms
+	import 13.2s
+	initialization 65.2ms
+	instantiate metavars 19.1ms
+	interpretation 9.63s
+	let-to-have transformation 0.22ms
+	linting 90.4ms
+	module linting 0.0658ms
+	norm_num 79.3ms
+	parsing 65.3ms
+	process pre-definitions 39.6ms
+	ring 193ms
+	share common exprs 52.2ms
+	simp 33.1ms
+	tactic execution 908ms
+	tacticAnalysis 9.23ms
+	type checking 152ms
+	typeclass inference 1.85s

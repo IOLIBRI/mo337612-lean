@@ -1,0 +1,46 @@
+interpretation of Batteries.Util.LibraryNote.libraryNoteExt took 3.11s
+import took 103s
+simp took 111ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_linarith_1._boxed took 198ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_nlinarith_1._boxed took 559ms
+tactic execution of Lean.Parser.Tactic.assumption took 142ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_nlinarith_1._boxed took 319ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_nlinarith_1._boxed took 420ms
+tactic execution of Lean.Parser.Tactic.refine took 137ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_linarith_1._boxed took 145ms
+tactic execution of Lean.Parser.Tactic.refine took 129ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_linarith_1._boxed took 133ms
+tactic execution of Lean.Parser.Tactic.rewriteSeq took 125ms
+tactic execution of Lean.Parser.Tactic.refine took 130ms
+tactic execution of Lean.Parser.Tactic.obtain took 150ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_linarith_1._boxed took 201ms
+tactic execution of Lean.Parser.Tactic.obtain took 152ms
+interpretation of Mathlib.Tactic._aux_Mathlib_Tactic_Linarith_Frontend___elabRules_Mathlib_Tactic_linarith_1._boxed took 116ms
+share common exprs took 134ms
+elaboration took 103ms
+type checking took 149ms
+linting took 145ms
+cumulative profiling times:
+	attribute application 0.365ms
+	blocked (unaccounted) 74.9ms
+	congr simp thm 6.21ms
+	declTypeLinter 61.5ms
+	elaboration 411ms
+	fix level params 6.42ms
+	import 103s
+	initialization 78.5ms
+	instantiate metavars 13.5ms
+	interpretation 9.16s
+	let-to-have transformation 0.339ms
+	linting 193ms
+	module linting 0.0248ms
+	norm_num 102ms
+	parsing 66.4ms
+	process pre-definitions 82.7ms
+	ring 363ms
+	share common exprs 141ms
+	simp 385ms
+	tactic execution 2.66s
+	tacticAnalysis 16.1ms
+	type checking 352ms
+	typeclass inference 1.71s

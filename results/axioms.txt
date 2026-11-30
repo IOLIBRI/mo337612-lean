@@ -1,0 +1,15 @@
+# exp-axioms: #print axioms output
+date_utc: 2026-11-29T23:48:30Z | toolchain: leanprover/lean4:v4.37.0-rc1
+'OMA.S_mo_337612.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_mo_337612.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.chern_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.ConvexArc.exists_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.angle_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.schur_of_totalCurvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.schur_of_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.convexArc_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.lower_bound_of_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.admissible_of_norm_deriv_deriv_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+sorry/admit occurrences in Formal/*.lean: Formal/Mo337612.lean:0 Formal/SchurCurvature.lean:0 Formal/SchurMO.lean:0 Formal/Schur.lean:0 

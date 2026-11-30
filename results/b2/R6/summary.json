@@ -1,0 +1,45 @@
+{
+  "R_m": 6.0,
+  "L_min_m": 2.0,
+  "max_window_s": 15.0,
+  "vehicles_auto": 2291,
+  "vehicle_ids_auto": 1531,
+  "recording_periods": [
+    1163018,
+    1163030
+  ],
+  "trajectory_pieces": 2284,
+  "windows_checked": 22528880,
+  "window_starts": 655556,
+  "by_tolerance": {
+    "0.0": {
+      "window_starts_flagged": 183267,
+      "share_of_window_starts": 0.27956,
+      "flagged_while_moving_(mean_speed>=2m/s)": 20661,
+      "flagged_in_turning_movements": 29573,
+      "vehicles_with_a_flag": 1461,
+      "share_of_vehicles": 0.6377,
+      "vehicles_with_a_flag_while_moving": 1425
+    },
+    "0.25": {
+      "window_starts_flagged": 40504,
+      "share_of_window_starts": 0.06179,
+      "flagged_while_moving_(mean_speed>=2m/s)": 5345,
+      "flagged_in_turning_movements": 9437,
+      "vehicles_with_a_flag": 670,
+      "share_of_vehicles": 0.2924,
+      "vehicles_with_a_flag_while_moving": 404
+    },
+    "0.5": {
+      "window_starts_flagged": 25787,
+      "share_of_window_starts": 0.03934,
+      "flagged_while_moving_(mean_speed>=2m/s)": 3582,
+      "flagged_in_turning_movements": 5643,
+      "vehicles_with_a_flag": 444,
+      "share_of_vehicles": 0.1938,
+      "vehicles_with_a_flag_while_moving": 246
+    }
+  },
+  "largest_violation_m": 11.469,
+  "note": "A window start is flagged when the worst window from it violates the bound by more than the tolerance; 'moving' means the mean speed L_poly / duration of that window is at least 2 m/s. The test assumes forward motion: a vehicle that reverses would also be flagged."
+}

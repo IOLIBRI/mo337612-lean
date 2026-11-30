@@ -2,6 +2,8 @@
 
 `Formal/Mo337612.lean` proves the answer to [MathOverflow question 337612](https://mathoverflow.net/questions/337612) in Lean 4 over Mathlib. A plane path of length $l$, parametrized by arclength, has average curvature at most 1 when its unit tangent turns by at most $s-t$ between parameters $t<s<t+\pi$. The least distance between the endpoints of such a path is $2\sin(l/2)$ for $0\le l\le 2\pi$ and $0$ for $l>2\pi$. The file states this answer as one `IsLeast` theorem and proves it in 169 lines without `sorry`; `#print axioms` lists `propext`, `Classical.choice` and `Quot.sound`.
 
+Four more files prove Schur's comparison theorem, for a unit-speed curve in any real inner product space against a convex plane arc, and derive the lower bound above from it. They also prove that a `C²` unit-speed path with `‖γ''‖ ≤ 1` satisfies the angle condition of the question, and give a counterexample showing that the convexity conditions cannot both be dropped.
+
 ## Statement
 
 ```lean
@@ -29,6 +31,25 @@ The file has two parts, joined by `main` in 15 lines.
 
   At $l=2\pi$ the bound is $2\sin\pi=0$.
 
+## Schur's comparison theorem
+
+`Formal/Schur.lean` (268 lines), `Formal/SchurCurvature.lean` (194 lines) and `Formal/SchurMO.lean` (116 lines) prove Schur's theorem in the form of Chern's proof. `Formal/SchurSharp.lean` (75 lines) proves `schur_fails_without_convexity`.
+
+- **Comparison arc.** `ConvexArc L σ θ` says that `σ : ℝ → ℂ` has unit tangent `dir (θ s) = cos θ(s) + i sin θ(s)` on $[0,L]$, that $\theta$ is continuous and nondecreasing with $\theta(L)-\theta(0)\le 2\pi$, and that $\sigma$ lies on the right of the line through its chord. An arc that turns to the left and is convex together with its chord satisfies these conditions; the files take them as hypotheses.
+- **Turning form** (`schur`). If the tangent of a unit-speed `C¹` curve $\gamma$ in a real inner product space turns by at most $\theta(s)-\theta(t)$ between $t\le s$ whenever $\theta(s)-\theta(t)\le\pi$, then $\lVert\sigma(L)-\sigma(0)\rVert\le\lVert\gamma(L)-\gamma(0)\rVert$:
+
+  ```lean
+  theorem schur {L : ℝ} (hL : 0 ≤ L) {σ : ℝ → ℂ} {θ : ℝ → ℝ} (hσ : ConvexArc L σ θ)
+      {γ : ℝ → E} (hγ : ContDiff ℝ 1 γ) (hγu : ∀ s ∈ Icc 0 L, ‖deriv γ s‖ = 1)
+      (hturn : ∀ t ∈ Icc 0 L, ∀ s ∈ Icc 0 L, t ≤ s → θ s - θ t ≤ π →
+        angle (deriv γ t) (deriv γ s) ≤ θ s - θ t) :
+      ‖σ L - σ 0‖ ≤ ‖γ L - γ 0‖
+  ```
+
+  The proof finds a point $s_0$ where $\sigma'(s_0)$ points along the chord (`ConvexArc.exists_parallel`) and integrates as in the lower bound above (`chern_core`).
+- **Curvature forms.** `angle_le_length` bounds the angle between $u(t)$ and $u(x)$ by $\int_t^x\lVert u'\rVert$ for a `C¹` unit vector field $u$. With $u=\gamma'$ for a `C²` curve, `schur_of_totalCurvature` assumes $\int_t^s\lVert\gamma''\rVert\le\theta(s)-\theta(t)$ on every subarc, and `schur_of_curvature` assumes $\lVert\gamma''\rVert\le\theta'$ at every point.
+- **MathOverflow 337612 again.** `convexArc_dir` shows that the unit circle is a `ConvexArc` on $[0,l]$ for $l\le 2\pi$, and `lower_bound_of_schur` gives $2\sin(l/2)\le\lVert\gamma(l)-\gamma(0)\rVert$ for every admissible path with $l\in[0,2\pi]$. `admissible_of_norm_deriv_deriv_le_one` proves that a unit-speed `C²` plane path with $\lVert\gamma''\rVert\le 1$ on $[0,l]$ is admissible.
+
 ## Build
 
 The Lean version (v4.37.0-rc1) is pinned in `lean-toolchain`, and Mathlib is pinned to the tag of the same name in `lake-manifest.json`. With [elan](https://github.com/leanprover/elan) installed:
@@ -38,17 +59,17 @@ lake exe cache get
 lake build
 ```
 
-`lake exe cache get` downloads the compiled Mathlib; `lake build` then checks `Formal/Mo337612.lean`, which took 12 s on an Apple M3 laptop (8 cores, 24 GB). To list the axioms:
+`lake exe cache get` downloads the compiled Mathlib; `lake build` then checks `Formal/Mo337612.lean` and the Schur files. On an Apple M3 laptop (8 cores, 24 GB), with Mathlib's compiled files present, repeated builds of `Formal.Mo337612` took 13 to 16 s and of the three files `Schur`, `SchurCurvature` and `SchurMO` 24 to 36 s; `results/build_time.log` records the runs. To list the axioms:
 
 ```bash
-printf 'import Formal\n#print axioms OMA.S_mo_337612.main\n' | lake env lean --stdin
+printf 'import Formal\n#print axioms OMA.S_mo_337612.main\n#print axioms OMA.Schur.schur_of_curvature\n' | lake env lean --stdin
 ```
 
 GitHub Actions runs `lake build` on every push (`.github/workflows/lean_action_ci.yml`).
 
 ## Scope
 
-The theorem is a known result; the file adds a machine-checked proof of it. Every lemma is local to the file and stated for the plane, so none of them is ready for Mathlib as it stands. The file does not formalize the extension of a $C^1$ path on $[0,l]$ to $\mathbb{R}$ along its end tangents, and it does not state that $\lVert\gamma''\rVert\le 1$ implies the angle condition for a $C^2$ unit-speed path.
+The theorems are known results; the files add machine-checked proofs of them. Every lemma is local to the files, and the comparison arc is stated in `ℂ`, so none of them is ready for Mathlib as it stands. The files do not formalize the extension of a $C^1$ path on $[0,l]$ to $\mathbb{R}$ along its end tangents. They do not prove that the conditions of `ConvexArc` characterize arcs that are convex together with their chords, and they do not prove the equality case of Schur's theorem.
 
 ## Sources
 
@@ -61,7 +82,9 @@ The theorem is a known result; the file adds a machine-checked proof of it. Ever
 
 ## Paper
 
-G. E. Kang, "A Lean Proof of the Sharp Endpoint Bound for Plane Paths of Average Curvature at Most 1", arXiv identifier to be added. Line numbers in the paper refer to `Formal/Mo337612.lean` in this repository.
+G. E. Kang, "A Lean Proof of the Sharp Endpoint Bound for Plane Paths of Average Curvature at Most 1", Hexagon preprint [hexagon:2611.01391](https://hexagonmath.org/2611.01391), 2026. Line numbers in the paper refer to `Formal/Mo337612.lean` in this repository.
+
+The `results/` folder holds the scripts and logs behind the evaluation of a second paper, on Schur's comparison theorem; see `results/README.md`.
 
 ## License
 

@@ -1,0 +1,27 @@
+{
+  "part1": {
+    "paths": 20000,
+    "length_range": [
+      0.05,
+      6.283185307179586
+    ],
+    "steps_per_curve": 2000,
+    "min_margin_d_minus_bound": 5.279304771121929e-12,
+    "paths_below_bound_by_more_than_1e-6": 0,
+    "unit_circle_arc_max_abs_error": 3.2844804342957445e-07
+  },
+  "part2": {
+    "plane_pairs": 3000,
+    "space_pairs": 600,
+    "min_gap_plane": 0.002359682890665127,
+    "min_gap_space": 0.0024748603318094364,
+    "pairs_violating_by_more_than_1e-4": 0
+  },
+  "part3_hook": {
+    "sigma": "straight 10 then circular arc of radius 1 turning 3*pi/2 (monotone, turning <= 2*pi, not right of chord)",
+    "gamma": "straight 10, semicircle of radius 1, straight pi/2 (turns at most as sigma on every subarc)",
+    "chord_sigma": 9.055385047311045,
+    "chord_gamma": 8.663225460925608,
+    "schur_conclusion_holds": false
+  }
+}

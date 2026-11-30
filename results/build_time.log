@@ -1,0 +1,32 @@
+# exp-build-time: lake build timings
+date_utc: 2026-11-29T23:40:59Z
+machine: Mac15,13 | cpu: Apple M3 | cores: 8 | mem_bytes: 25769803776
+lean-toolchain: leanprover/lean4:v4.37.0-rc1
+mathlib rev: 
+repo HEAD: 6f98953 (Schur files uncommitted)
+line counts:
+     169 Formal/Mo337612.lean
+     268 Formal/Schur.lean
+     194 Formal/SchurCurvature.lean
+     116 Formal/SchurMO.lean
+     747 total
+--- run 1: lake build Formal.Mo337612 (Mathlib cached)
+Build completed successfully (18292 jobs).
+real 43.08
+user 15.32
+sys 20.17
+--- run 2: lake build Formal.Schur Formal.SchurCurvature Formal.SchurMO
+Build completed successfully (18298 jobs).
+real 35.73
+user 23.91
+sys 21.23
+
+mathlib rev (lake-manifest): 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+repeat 1: lake build Formal.Mo337612 real 15.94s | three Schur files real 31.63s
+repeat 2: lake build Formal.Mo337612 real 16.16s | three Schur files real 32.37s
+repeat 3: lake build Formal.Mo337612 real 13.08s | three Schur files real 24.31s
+lake env lean Formal/Mo337612.lean (one file, imports prebuilt): real 6.56s
+lake env lean Formal/Schur.lean (one file, imports prebuilt): real 7.04s
+lake env lean Formal/SchurCurvature.lean (one file, imports prebuilt): real 7.64s
+lake env lean Formal/SchurMO.lean (one file, imports prebuilt): real 5.48s
+lake build (whole library, up to date): real 9.93s
