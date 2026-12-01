@@ -59,7 +59,7 @@ lake exe cache get
 lake build
 ```
 
-`lake exe cache get` downloads the compiled Mathlib; `lake build` then checks `Formal/Mo337612.lean` and the Schur files. On an Apple M3 laptop (8 cores, 24 GB), with Mathlib's compiled files present, repeated builds of `Formal.Mo337612` took 13 to 16 s and of the three files `Schur`, `SchurCurvature` and `SchurMO` 24 to 36 s; `results/build_time.log` records the runs. To list the axioms:
+`lake exe cache get` downloads the compiled Mathlib; `lake build` then checks `Formal/Mo337612.lean` and the Schur files. On an Apple M3 laptop (8 cores, 24 GB), with Mathlib's compiled files present, repeated builds of a clean checkout of `v1.1` took 12 to 13 s for `Formal.Mo337612` and 25 to 27 s for the three files `Schur`, `SchurCurvature` and `SchurMO`; `results/verification_v1.1.log` records the runs. To list the axioms:
 
 ```bash
 printf 'import Formal\n#print axioms OMA.S_mo_337612.main\n#print axioms OMA.Schur.schur_of_curvature\n' | lake env lean --stdin

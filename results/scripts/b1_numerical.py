@@ -171,7 +171,8 @@ ax[1].plot(2 * np.sin(l_ex / 2) * np.cos(th), 2 * np.sin(l_ex / 2) * np.sin(th),
 ax[1].plot(0, 0, "ko", ms=3)
 ax[1].plot(arc[-1, 0], arc[-1, 1], "o", color="#C44E52", ms=3)
 ax[1].set_aspect("equal"); ax[1].set_title(r"(b) endpoints of paths with $l=4$")
-ax[1].legend(loc="upper left", bbox_to_anchor=(0.0, 1.0), fontsize=7, frameon=True, framealpha=0.9)
+y0, y1 = ax[1].get_ylim(); ax[1].set_ylim(y0, y1 + 1.4)
+ax[1].legend(loc="upper left", fontsize=7, frameon=False)
 
 # (c) the hook
 ax[2].plot(sig_h[:, 0], sig_h[:, 1], color="#4C72B0", lw=1.4, label=r"$\sigma$ (hook)")

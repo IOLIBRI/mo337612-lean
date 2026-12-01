@@ -173,7 +173,7 @@ for nm, p in zip(names, cps):
         q = (p - o) / 1000.0
         ax[0].plot(q[0], q[1], "k^" if nm == "LM" else "ko", ms=4 if nm == "LM" else 2.5)
         lab = "LM" if nm == "LM" else nm.split(",")[0].replace("Station ", "S")
-        off = {"LM": (-14, -10), "S6": (4, 5), "S7": (4, -10)}.get(lab, (3, 3))
+        off = {"LM": (-14, -10), "S6": (4, 5), "S7": (4, -10), "S2": (-14, -2), "S9": (-15, 3)}.get(lab, (3, 3))
         ax[0].annotate(lab, (q[0], q[1]), textcoords="offset points", xytext=off, fontsize=7)
 ax[0].autoscale(); ax[0].set_aspect("equal")
 ax[0].set_xlabel("east of LM (km)"); ax[0].set_ylabel("north of LM (km)")

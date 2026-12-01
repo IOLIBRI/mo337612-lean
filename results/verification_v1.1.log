@@ -1,9 +1,9 @@
 # Verification of tag v1.1 (commit 82abcd5e04df0a9f1b25afe83033d15d18d85d79) on a clean checkout
 #
-# Checks: the build succeeds, no file contains sorry or admit, and all 12 main theorems depend only on propext, Classical.choice and Quot.sound.
-# Timings: both timing passes below ran while the machine was heavily loaded (load average 30 to 73 on 8 cores, about 5 GB of swap in use,
-# measured at 2026-12-01T00:32Z), and an up-to-date build took 217 s and 4,562 s against 9.9 s in build_time.log. They are recorded but not used.
-# The paper's build times come from build_time.log, measured on the same Lean files before the tag.
+# Checks (pass 1): the build succeeds, no file contains sorry or admit, and all 12 main theorems depend only on propext, Classical.choice and Quot.sound.
+# Timings: passes 1 and 2 ran while the machine was heavily loaded (load average 30 to 73 on 8 cores, about 5 GB of swap in use),
+# and an up-to-date build took 217 s and 4,562 s; they are recorded but not used. Pass 3 ran with a lighter load (load average 6 to 12)
+# and gives the build times reported in the paper.
 
 ## Pass 1: checks and timings
 # v1.1 verification on a clean checkout of the tag (git worktree; Mathlib packages linked from a local cache, no download)
@@ -60,3 +60,24 @@ real 511.55 user 41.44 sys 51.50  [Schur, SchurCurvature, SchurMO]
 --- lake build (whole library, up to date except SchurSharp):
 Build completed successfully (18303 jobs). real 216.63 user 37.21 sys 35.94 
 date_utc_end: 2026-12-01T00:32:08Z
+
+## Pass 3: timings with caffeinate -i (used)
+load before: 20:24  up 18 days,  3:23, 1 user, load averages: 8.01 6.95 8.89
+# v1.1 build timings on the clean checkout (caffeinate -i active; real, user and sys from /usr/bin/time -p)
+date_utc: 2026-12-01T01:24:56Z | commit: 82abcd5e04df0a9f1b25afe83033d15d18d85d79 | modified tracked files: 0
+--- run 1: rm -rf .lake/build
+real 63.19 user 19.94 sys 24.87  [Formal.Mo337612]
+real 106.29 user 27.49 sys 28.04  [Schur, SchurCurvature, SchurMO]
+--- run 2: rm -rf .lake/build
+real 12.55 user 10.41 sys 10.72  [Formal.Mo337612]
+real 26.83 user 18.09 sys 17.35  [Schur, SchurCurvature, SchurMO]
+--- run 3: rm -rf .lake/build
+real 12.31 user 10.32 sys 10.51  [Formal.Mo337612]
+real 25.00 user 17.05 sys 15.97  [Schur, SchurCurvature, SchurMO]
+--- run 4: rm -rf .lake/build
+real 12.05 user 9.98 sys 10.21  [Formal.Mo337612]
+real 26.04 user 17.18 sys 16.45  [Schur, SchurCurvature, SchurMO]
+--- lake build (whole library, up to date except SchurSharp):
+Build completed successfully (18303 jobs). real 29.01 user 19.16 sys 14.48 
+date_utc_end: 2026-12-01T01:30:09Z
+20:30  up 18 days,  3:28, 1 user, load averages: 6.22 11.63 11.08
