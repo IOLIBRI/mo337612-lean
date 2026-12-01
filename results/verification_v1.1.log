@@ -1,0 +1,62 @@
+# Verification of tag v1.1 (commit 82abcd5e04df0a9f1b25afe83033d15d18d85d79) on a clean checkout
+#
+# Checks: the build succeeds, no file contains sorry or admit, and all 12 main theorems depend only on propext, Classical.choice and Quot.sound.
+# Timings: both timing passes below ran while the machine was heavily loaded (load average 30 to 73 on 8 cores, about 5 GB of swap in use,
+# measured at 2026-12-01T00:32Z), and an up-to-date build took 217 s and 4,562 s against 9.9 s in build_time.log. They are recorded but not used.
+# The paper's build times come from build_time.log, measured on the same Lean files before the tag.
+
+## Pass 1: checks and timings
+# v1.1 verification on a clean checkout of the tag (git worktree; Mathlib packages linked from a local cache, no download)
+date_utc: 2026-11-30T20:25:05Z
+tag: v1.1 | commit: 82abcd5e04df0a9f1b25afe83033d15d18d85d79 | tree clean: 0 modified tracked files
+toolchain: leanprover/lean4:v4.37.0-rc1 | mathlib rev: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+machine: Mac15,13 | cpu: Apple M3 | cores: 8 | mem_bytes: 25769803776
+--- sorry/admit occurrences in Formal.lean and Formal/*.lean (word match):
+none
+--- run 1: rm -rf .lake/build (compiled Formal files only; packages untouched)
+Build completed successfully (18292 jobs). real 135.42  [Formal.Mo337612]
+Build completed successfully (18298 jobs). real 137.47  [Schur, SchurCurvature, SchurMO]
+--- run 2: rm -rf .lake/build (compiled Formal files only; packages untouched)
+Build completed successfully (18292 jobs). real 65.10  [Formal.Mo337612]
+Build completed successfully (18298 jobs). real 132.72  [Schur, SchurCurvature, SchurMO]
+--- run 3: rm -rf .lake/build (compiled Formal files only; packages untouched)
+Build completed successfully (18292 jobs). real 103.11  [Formal.Mo337612]
+Build completed successfully (18298 jobs). real 3260.89  [Schur, SchurCurvature, SchurMO]
+--- run 4: rm -rf .lake/build (compiled Formal files only; packages untouched)
+Build completed successfully (18292 jobs). real 1090.62  [Formal.Mo337612]
+Build completed successfully (18298 jobs). real 2165.77  [Schur, SchurCurvature, SchurMO]
+--- lake build (whole library, including SchurSharp):
+Build completed successfully (18303 jobs). real 4561.92 
+--- #print axioms
+'OMA.S_mo_337612.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_mo_337612.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.chern_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.ConvexArc.exists_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.angle_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.schur_of_totalCurvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.schur_of_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.convexArc_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.lower_bound_of_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.admissible_of_norm_deriv_deriv_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Schur.schur_fails_without_convexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+
+## Pass 2: timings with caffeinate -i
+# v1.1 build timings on the clean checkout (caffeinate -i active; real, user and sys from /usr/bin/time -p)
+date_utc: 2026-11-30T23:54:17Z | commit: 82abcd5e04df0a9f1b25afe83033d15d18d85d79 | modified tracked files: 0
+--- run 1: rm -rf .lake/build
+real 284.80 user 23.26 sys 39.07  [Formal.Mo337612]
+real 495.67 user 36.09 sys 68.58  [Schur, SchurCurvature, SchurMO]
+--- run 2: rm -rf .lake/build
+real 73.51 user 19.22 sys 25.32  [Formal.Mo337612]
+real 249.48 user 31.77 sys 39.01  [Schur, SchurCurvature, SchurMO]
+--- run 3: rm -rf .lake/build
+real 102.18 user 22.03 sys 22.21  [Formal.Mo337612]
+real 278.96 user 37.67 sys 45.57  [Schur, SchurCurvature, SchurMO]
+--- run 4: rm -rf .lake/build
+real 58.06 user 21.45 sys 20.44  [Formal.Mo337612]
+real 511.55 user 41.44 sys 51.50  [Schur, SchurCurvature, SchurMO]
+--- lake build (whole library, up to date except SchurSharp):
+Build completed successfully (18303 jobs). real 216.63 user 37.21 sys 35.94 
+date_utc_end: 2026-12-01T00:32:08Z
